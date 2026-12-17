@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>應用精實管理優化鋁擠型廠之生產績效</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+:root{--nv:#0F1A26;--sb:#1F3447;--al:#C8D0D8;--mw:#F3F5F7;--or:#FF6B1A;--tl:#12B5A6;--td:#0A7F74;--tx:#26323F;--gr:#5B6876;--ln:#DDE3E9;--lo:#FFF1E8;--lt:#E3F6F4;--bf:"Barlow Condensed","Bahnschrift","Arial Narrow",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#05090E}
+body{font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;color:var(--tx)}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px}
+.s{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;background:var(--mw) center/cover no-repeat;font-size:28px;line-height:1.4;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}
+.s.on{opacity:1;visibility:visible}
+.s.dark{background-color:var(--nv);color:#fff}
+.s.z{background-size:106% auto;background-position:left bottom}
+.s>*{position:absolute}
+.m6::before,.m12::before{content:"";position:absolute;inset:0;background:rgba(15,26,38,.6)}
+.m12::before{background:linear-gradient(transparent 86%,rgba(11,21,32,.93) 94%)}
+/* 頁首頁尾 */
+.sq{left:96px;top:64px;width:12px;height:12px;background:var(--or)}
+.tag{left:120px;top:52px;font:500 28px/36px var(--bf);letter-spacing:.15em;color:var(--gr)}
+h2{left:96px;top:92px;font-size:60px;line-height:76px;white-space:nowrap;color:var(--nv);text-shadow:0 0 16px var(--mw),0 0 32px var(--mw)}
+.bar{left:96px;top:180px;width:96px;height:6px;background:var(--or)}
+.ft{left:96px;right:96px;top:1016px;border-top:1px solid var(--ln);padding-top:12px;display:flex;justify-content:space-between;font-size:22px;color:var(--gr)}
+.ft b{font:500 24px var(--bf);letter-spacing:.08em;background:rgba(255,255,255,.88);padding:0 14px;border-radius:16px}
+.pg{left:96px;top:1014px;height:4px;background:var(--tl);width:calc(144px*(var(--n) - 1));transition:width .9s .25s}
+.pg::after{content:"";position:absolute;right:-5px;top:-3px;width:10px;height:10px;border-radius:50%;background:var(--tl)}
+.s.on .pg,.ov .pg{width:calc(144px*var(--n))}
+.dark h2{color:#fff;text-shadow:none}.dark .tag,.dark .ft{color:var(--al)}.dark .ft{border-color:rgba(255,255,255,.25)}.dark .ft b{background:rgba(15,26,38,.8)}
+/* 共用元件 */
+.c{left:96px;top:216px;width:1728px;height:768px;display:flex;flex-direction:column;gap:24px}
+.k{position:relative;background:rgba(255,255,255,.93);border:1px solid var(--ln);border-radius:16px;box-shadow:0 8px 24px rgba(15,26,38,.1);padding:24px 32px}
+.dark .k{background:rgba(31,52,71,.9);border-color:rgba(200,208,216,.25);box-shadow:none}
+.n{font-family:var(--bf);font-weight:600}
+.h{font-size:40px;font-weight:700;line-height:1.3;color:var(--nv)}.dark .h{color:#fff}
+.h3{font-size:34px;font-weight:700;color:var(--nv);margin-bottom:6px}
+.h4{font-size:30px;font-weight:700;color:var(--nv)}
+small{font-size:24px;font-weight:400;color:var(--gr);margin-left:12px}
+.sm{font-size:26px}.xs{font-size:24px}.b{font-weight:700}
+.gr{color:var(--gr)}.td{color:var(--td)}.or{color:var(--or)!important}.tl{color:var(--tl)!important}
+.col{display:flex;flex-direction:column;gap:12px}
+.num{display:inline-block;flex:none;width:44px;height:44px;border-radius:50%;background:var(--tl);color:#fff;font:600 28px/44px var(--bf);text-align:center}
+.num.o{background:var(--or)}
+.it{display:flex;gap:16px;align-items:flex-start}
+.it p{font-size:24px;min-height:44px;display:flex;flex-direction:column;justify-content:center}
+.it p b{display:block;font-size:30px;color:var(--nv)}
+.wt{border:1.5px solid var(--or);background:var(--lo);color:#DD520A;font-size:24px;font-weight:700;padding:2px 18px;border-radius:22px;white-space:nowrap}
+.use{height:60px;background:var(--lt);border-radius:12px;display:flex;align-items:center;padding:0 32px;font-size:26px}
+@keyframes up{from{opacity:0;transform:translateY(28px)}}
+.s.on .c>*{animation:up .6s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*90ms + .15s)}
+.s.on .sg>*{animation:up .5s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--j,0)*80ms + .45s)}
+/* P1 */
+.glow{left:1140px;top:295px;width:700px;height:400px;background:radial-gradient(closest-side,rgba(255,107,26,.25),transparent);animation:br 3.2s ease-in-out infinite alternate}
+@keyframes br{from{opacity:.25}}
+.cv{left:96px;top:0;width:1100px;height:1080px;display:block}
+.cv>*{position:absolute;left:0;white-space:nowrap}
+.cs{top:72px;font-size:32px;letter-spacing:.1em;color:var(--al)}
+.ob{top:296px;width:96px;height:8px;background:var(--or)}
+.en{top:322px;font-size:32px;letter-spacing:.25em;color:var(--tl)}
+h1{top:364px;font-size:128px;line-height:150px}h1 em{font-style:normal;color:var(--or)}
+.c2{top:520px;font-size:84px;font-weight:700;line-height:110px}
+.c3{top:644px;font-size:48px;color:var(--al)}
+.who{top:728px;padding-top:24px;font-size:40px}
+.who::before{content:"";position:absolute;left:0;top:0;width:480px;height:1px;background:rgba(255,255,255,.3)}
+.who div{display:grid;grid-template-columns:180px 320px 320px;gap:8px 0;margin-top:12px;font-size:34px;color:var(--al)}
+.dt{top:948px;font-size:32px;color:var(--al)}
+/* P2 */
+.p2{width:1200px}
+.r3{display:grid;grid-template-columns:336px 480px 336px;gap:24px;height:228px}
+.st{display:flex;flex-direction:column;justify-content:space-between;padding:20px 28px}
+.big{font-size:104px;line-height:1;color:var(--or)}
+.u{font-size:44px;font-weight:700;color:var(--nv)}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:24px;flex:1}
+.r2 .it{margin-top:12px}.r2 .it p{font-size:26px}
+.ul{list-style:none;font-size:26px}.ul li{position:relative;padding-left:28px;margin-top:10px}
+.ul li::before{content:"";position:absolute;left:4px;top:13px;width:10px;height:10px;border-radius:2px;background:var(--tl)}
+.band{background:var(--nv);color:#fff;border-radius:16px;padding:16px 32px;font-size:24px}
+.band b{display:block;font-size:30px}.band span{color:var(--al)}
+/* P3 */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:48px;flex:1;min-height:0}
+.pr{flex:1;display:flex;align-items:center;gap:24px;padding:0 28px;font-size:30px}
+.pr b{flex:none;width:80px;font-size:68px;color:var(--tl)}
+.chips{display:flex;gap:16px}
+.chips span{background:var(--lt);color:var(--td);font-size:26px;font-weight:700;padding:6px 22px;border-radius:26px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.steps .k{padding:14px 18px;font-size:32px;font-weight:700;color:var(--nv)}
+.steps b{display:block;font:600 24px var(--bf);letter-spacing:.1em;color:var(--td)}
+.steps p{font-weight:400}
+.steps .k+.k::before,.flow .k+.k::before{content:"›";position:absolute;left:-21px;top:50%;margin-top:-24px;font-size:36px;line-height:48px;font-weight:700;color:var(--tl)}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;flex:1}
+.g3 .k{padding:16px 20px}
+.scope{display:flex;align-items:center;gap:32px;padding:0;height:104px;overflow:hidden;font-size:30px}
+.scope>b{align-self:stretch;width:200px;display:grid;place-items:center;background:var(--nv);color:#fff;font-size:34px}
+/* P4 */
+.p4{display:grid;grid-template-columns:560px 560px 512px;gap:48px;height:480px}
+.house{display:flex;flex-direction:column;gap:12px}
+.roof{height:72px;display:grid;place-items:center;background:var(--nv);color:#fff;font-size:30px;font-weight:700;clip-path:polygon(7% 0,93% 0,100% 100%,0 100%)}
+.pil{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.pil .k{padding:14px 18px;border-top:6px solid var(--tl);font-size:24px}
+.pil .tt{font-size:34px;color:var(--nv)}
+.pil .tg{font-size:22px;color:var(--gr);margin-top:6px}
+.base{height:72px;display:flex;align-items:center;gap:16px;padding:0 24px;background:#E6EAEE;border-radius:12px;font-size:24px}
+.w8{flex:1;display:grid;grid-template:repeat(4,1fr)/1fr 1fr;grid-auto-flow:column;gap:12px 24px}
+.w8>*{display:grid;place-items:center;border-radius:12px;font-size:32px}
+.w8 b{background:var(--or);color:#fff}.w8 span{background:#fff;border:1px solid var(--ln);color:var(--gr);font-size:30px}
+.fx{font-size:24px;font-weight:700;color:var(--nv);background:var(--lt);border-radius:8px;padding:6px 0;text-align:center;margin:4px 0 8px}
+.chev{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;height:104px}
+.chev div{display:flex;align-items:center;gap:14px;padding:0 32px 0 44px;color:#fff;font-size:24px;background:var(--sb);clip-path:polygon(0 0,calc(100% - 28px) 0,100% 50%,calc(100% - 28px) 100%,0 100%,28px 50%)}
+.chev div:first-child{clip-path:polygon(0 0,calc(100% - 28px) 0,100% 50%,calc(100% - 28px) 100%,0 100%)}
+.chev div:nth-child(2){background:#1B4B56}.chev div:nth-child(3){background:#176266}.chev div:nth-child(4){background:#127875}.chev div:nth-child(5){background:#0E8F84}
+.chev .n{font-size:52px}.chev p b{display:block;font-size:30px}
+/* P5 */
+.p5{display:grid;grid-template-columns:584px 688px;gap:24px;height:340px}
+.st4{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.st4 .st{padding:14px 28px}.st4 .big{font-size:84px;color:var(--nv)}.st4 .u{font-size:48px}
+.info{display:flex;flex-direction:column;justify-content:space-evenly;padding:12px 32px;font-size:26px}
+.info p{display:flex;gap:20px;align-items:flex-start}
+.info b{flex:none;background:var(--td);color:#fff;font-size:24px;padding:1px 18px;border-radius:8px}
+.flow{display:grid;grid-template-columns:repeat(8,1fr);gap:24px;height:236px}
+.flow .k{padding:16px;font-size:24px;color:var(--gr)}
+.flow .k p{font-size:30px;color:var(--nv);margin-top:6px}
+.flow .f{background:var(--lt);border:2px solid var(--tl)}
+.flow em{position:absolute;right:12px;top:18px;background:var(--or);color:#fff;font-style:normal;font-size:22px;font-weight:700;padding:1px 12px;border-radius:16px}
+/* P6 */
+.p6{display:grid;grid-template-columns:336px 1344px;gap:48px;height:528px}
+.l4{display:grid;grid-template-rows:repeat(4,1fr);gap:16px}
+.l4 .k{display:flex;align-items:center;gap:20px;padding:0 24px}
+.l4 .n{width:52px;text-align:center;font-size:92px;line-height:1;color:var(--or)}
+.l4 i{width:6px;height:56px;margin:0 23px;border-radius:3px;background:var(--tl)}
+.l4 p b{display:block;font-size:32px}.l4 p span{font-size:24px;color:var(--al)}
+.map{padding:0}
+.map>*{position:absolute}
+.map svg{inset:0;width:100%;height:100%}
+.fw{fill:none;stroke:var(--tl);stroke-width:4;stroke-dasharray:14 10;animation:ds 1s linear infinite}
+@keyframes ds{to{stroke-dashoffset:-24}}
+.cn{fill:none;stroke:var(--or);stroke-width:2}
+.cap{right:24px;top:14px;font-size:22px;color:var(--al)}
+.stn{top:180px;width:220px;height:140px;display:grid;place-items:center;border:2px solid var(--al);border-radius:14px;background:rgba(15,26,38,.65);font-size:44px;font-weight:700}
+.stn small{position:absolute;left:-22px;top:150px;width:260px;margin:0;text-align:center;line-height:1.3;color:var(--al)}
+.bn{border-color:var(--or);animation:pu 1.8s ease-in-out infinite}
+@keyframes pu{50%{box-shadow:0 0 0 14px rgba(255,107,26,.2)}}
+.al{top:200px;width:257px;text-align:center;font-size:22px;color:var(--tl)}
+.pb{width:410px;display:flex;gap:12px;padding:12px 16px;background:var(--nv);border:1.5px solid var(--or);border-radius:12px}
+.pb p b{display:block;font-size:26px;line-height:1.3}.pb p span{font-size:24px;color:var(--or)}
+.eg{background:var(--sb);border-left:8px solid var(--or);border-radius:12px;padding:16px 28px}
+.rel{display:grid;grid-template-columns:repeat(3,1fr);padding:14px 0;font-size:26px;color:var(--al);text-align:center}
+.rel p+p{border-left:1px solid rgba(200,208,216,.3)}
+/* P7–P10 */
+.qm{display:grid;grid-template-columns:1fr 120px 1fr;height:580px}
+.ql,.qr{display:flex;flex-direction:column;padding:20px 36px 24px;border-top:8px solid var(--or)}
+.qr{border-top-color:var(--tl)}
+.qh{display:flex;align-items:center;gap:10px;margin-bottom:8px}.qh .h{margin-right:auto}
+.qi{flex:1;display:flex;flex-direction:column;justify-content:space-evenly}
+.qr .it+.it{border-top:1px solid var(--ln);padding-top:16px}
+.hl{background:var(--lo);border-left:6px solid var(--or);border-radius:8px;padding:10px 20px;font-size:26px;font-weight:700;color:var(--nv)}
+.qa{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-size:26px;font-weight:700;color:var(--td)}
+.qa b{width:72px;height:72px;display:grid;place-items:center;border-radius:50%;background:var(--tl);color:#fff;font-size:40px;animation:nu 1.6s ease-in-out infinite}
+@keyframes nu{50%{transform:translateX(8px)}}
+.kpi{height:148px;display:flex;gap:24px;padding:20px 24px 20px 36px;background:var(--nv);border-radius:16px;color:#fff}
+.kpi div{width:190px;display:flex;flex-direction:column;justify-content:center;font-size:36px;font-weight:700}
+.kpi div span{font-size:26px;color:var(--tl);letter-spacing:.2em}
+.kpi p{flex:1;display:flex;align-items:center;gap:16px;padding:0 24px;background:var(--sb);border-radius:12px}
+.kpi p b{font-size:40px;color:var(--tl)}
+.eq{background:var(--lt);border-radius:12px;padding:4px 0;text-align:center;font-size:24px;white-space:nowrap}
+.eq b{font-size:44px;margin:0 4px}
+.fs{display:flex;align-items:center;gap:10px;font-size:24px;color:var(--gr)}
+.fs span{background:#fff;border:1.5px solid var(--ln);border-radius:20px;padding:3px 12px;color:var(--tx)}
+.fs .o{background:var(--lo);border-color:var(--or)}
+.bigs{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.bigs div{background:var(--lo);border-radius:12px;padding:10px 24px;font-size:24px}
+.bigs .n{font-size:92px;line-height:1;color:var(--or)}.bigs .u{font-size:30px}
+.bdg{left:400px;top:50px;background:var(--or);color:#fff;font-size:24px;padding:3px 20px;border-radius:20px}
+/* P11 */
+.p11{display:grid;grid-template-columns:744px 936px;gap:48px;height:604px}
+.ly{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ly b{height:60px;display:grid;place-items:center;border-radius:10px;background:var(--sb);color:#fff;font-size:26px}
+.ly b+b{background:var(--ln);color:var(--nv)}
+.cr{flex:1;display:flex;align-items:center;gap:20px;font-size:26px;border-bottom:1px solid var(--ln)}
+.cr .wt{flex:none;width:214px;text-align:center}
+.pri{background:var(--or);color:#fff;font-size:28px;font-weight:700;padding:12px 24px;border-radius:12px}
+.p11 .k{flex:1;align-items:center;padding:0 24px}
+.br{display:flex;gap:16px;height:56px;font-size:26px}
+.br b{width:300px;display:flex;align-items:center;color:var(--nv)}
+.br span{flex:1;display:grid;place-items:center;border-radius:10px;background:var(--lt);color:var(--td);font-weight:700}
+.br.w span{background:#fff;border:1px solid var(--ln);color:var(--tx);font-weight:500}
+/* P12 */
+.p12{display:block}
+.lm{position:absolute;top:0;width:516px;height:540px;display:flex;flex-direction:column;justify-content:space-between;padding:24px 32px}
+.lm+.lm{left:540px}
+.lm .it b{flex:none;width:28px;font:600 34px/40px var(--bf);color:var(--al)}
+.lm .it p{font-size:26px}
+.ty{position:absolute;left:1104px;top:52px;font-size:32px;color:var(--al)}
+.ty .n{font-size:36px;letter-spacing:.3em}
+.ty .t1{font-size:128px;font-weight:700;line-height:1.1;color:#fff}
+.ty .t2{font-size:52px}
+.ty i{display:block;width:120px;height:4px;margin:20px 0;background:var(--or)}
+.fin{position:absolute;left:0;top:568px;padding-left:24px;border-left:6px solid var(--tl);font-size:40px;font-weight:700}
+/* 總覽、提示、列印 */
+.ov #stage{width:7860px;height:3360px;display:grid;grid-template-columns:repeat(4,1920px);gap:60px}
+.ov .s{position:relative;opacity:1;visibility:visible;cursor:pointer;border-radius:20px}
+.ov .s.on{outline:14px solid var(--tl)}
+#hint{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);background:rgba(0,0,0,.65);color:#fff;font-size:14px;padding:6px 16px;border-radius:20px;pointer-events:none;animation:hi 6s forwards}
+@keyframes hi{80%{opacity:1}to{opacity:0}}
+@media print{@page{size:1920px 1080px;margin:0}html,body{height:auto;overflow:visible}#hint{display:none}#stage{position:static;height:auto;transform:none!important}.s{position:relative;opacity:1;visibility:visible;break-after:page}.pg{width:calc(144px*var(--n))!important}*{animation:none!important;transition:none!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+<style>
+/* ===== 背稿版：版面 ===== */
+:root{--npw:clamp(380px,40vw,860px)}
+#deck{position:absolute;inset:0;overflow:hidden}
+body.has-np #deck{right:var(--npw)}
+#split{display:none;position:absolute;top:0;bottom:0;right:var(--npw);width:14px;margin-right:-7px;cursor:col-resize;z-index:20;touch-action:none}
+#split::after{content:"";position:absolute;left:6px;top:0;bottom:0;width:2px;background:rgba(255,255,255,.18);transition:background .2s}
+#split:hover::after,#split.drag::after{background:#12B5A6}
+body.has-np #split{display:block}
+body.dragging{cursor:col-resize;user-select:none}
+body.dragging #deck,body.dragging #np{pointer-events:none}
+#npShow{display:none;position:absolute;top:16px;right:16px;z-index:30;border:1px solid rgba(255,255,255,.4);background:rgba(15,26,38,.75);color:#fff;font:700 15px/1 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;padding:10px 16px;border-radius:999px;cursor:pointer}
+body.np-off #npShow{display:block}
+body.ov #np,body.ov #split,body.ov #npShow{display:none!important}
+body.ov #deck{inset:0!important;height:auto!important}
+
+/* ===== 講稿面板 ===== */
+#np{
+  --ink:#1b2a3a;--ink-soft:#52657a;--accent:#0a7fc2;--sum:#0b7a80;--stroke:rgba(255,255,255,.85);--fs:18px;
+  display:none;position:absolute;top:0;right:0;bottom:0;width:var(--npw);overflow:hidden;
+  color:var(--ink);font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;
+  font-size:var(--fs);line-height:1.95;
+  background:linear-gradient(135deg,#e8f3ff 0%,#f5efff 45%,#e7fbf5 100%);
+}
+body.has-np #np{display:block}
+#np::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(60% 40% at 12% 10%,rgba(120,190,255,.55),transparent 62%),
+    radial-gradient(55% 35% at 88% 18%,rgba(255,170,220,.42),transparent 62%),
+    radial-gradient(65% 40% at 78% 88%,rgba(120,235,210,.48),transparent 62%),
+    radial-gradient(50% 32% at 15% 85%,rgba(255,215,150,.40),transparent 62%);
+}
+#np .np-scroll{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;scroll-behavior:smooth}
+#np .wrap{position:relative;max-width:880px;margin:0 auto;padding:20px 18px 80px}
+
+#np .glass{
+  position:relative;overflow:hidden;
+  background:linear-gradient(135deg,rgba(255,255,255,.74),rgba(255,255,255,.40));
+  -webkit-backdrop-filter:blur(24px) saturate(175%);backdrop-filter:blur(24px) saturate(175%);
+  border:1px solid var(--stroke);border-radius:30px;
+  box-shadow:0 14px 44px rgba(60,95,150,.15),inset 0 1px 0 rgba(255,255,255,.98),inset 0 -1px 0 rgba(255,255,255,.35);
+}
+#np .glass::before{content:"";position:absolute;left:0;right:0;top:0;height:46%;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0));pointer-events:none}
+#np .glass>*{position:relative}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){#np .glass{background:rgba(255,255,255,.9)}}
+
+/* 蓋掉簡報的全域 h1／h2 樣式 */
+#np h1,#np h2,#np h3{position:static;white-space:normal;text-shadow:none;color:inherit}
+
+#np .hero{padding:26px 30px 22px;margin-bottom:18px}
+#np .hero h1{font-size:1.4em;line-height:1.5;margin:0 0 6px;letter-spacing:.02em}
+#np .hero h2{font-size:1.05em;line-height:1.5;margin:0 0 12px;color:var(--accent);font-weight:700}
+#np .hero p{margin:0;color:var(--ink-soft);font-size:.9em}
+
+/* 浮動工具列 */
+#np .npbar{position:sticky;top:10px;z-index:10;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;justify-content:space-between;padding:8px;margin-bottom:22px;border-radius:26px}
+#np .npbar::before{border-radius:26px}
+#np .seg{position:relative;display:grid;grid-template-columns:1fr 1fr;padding:5px;border-radius:999px;background:rgba(120,150,190,.16);box-shadow:inset 0 1px 3px rgba(40,70,110,.14);min-width:280px;flex:1 1 300px}
+#np .thumb{position:absolute;top:5px;bottom:5px;left:5px;width:calc(50% - 5px);border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.98),rgba(255,255,255,.72));box-shadow:0 4px 14px rgba(50,90,140,.22),inset 0 1px 0 #fff;transition:transform .38s cubic-bezier(.3,1.35,.5,1)}
+#np[data-mode="summary"] .thumb{transform:translateX(100%)}
+#np .seg button{position:relative;border:0;background:none;cursor:pointer;font:inherit;font-size:.95rem;font-weight:700;line-height:1.5;color:var(--ink-soft);padding:8px 10px;border-radius:999px;white-space:nowrap}
+#np .seg button[aria-pressed="true"]{color:var(--accent)}
+#np button:focus-visible,#np a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#np .jump{display:flex;gap:6px;padding-right:6px;flex-wrap:wrap}
+#np .jump a{text-decoration:none;color:var(--ink-soft);font-size:.85rem;font-weight:700;line-height:1.7;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.55);border:1px solid var(--stroke)}
+#np .jump a:hover{color:var(--accent);background:rgba(255,255,255,.9)}
+#np .jump a.on{color:#fff;background:var(--accent);border-color:var(--accent)}
+#np .tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;width:100%;padding:2px 4px 0}
+#np .tools button{border:1px solid var(--stroke);background:rgba(255,255,255,.6);color:var(--ink-soft);font:inherit;font-size:.85rem;font-weight:700;line-height:1.6;padding:4px 12px;border-radius:999px;cursor:pointer;white-space:nowrap}
+#np .tools button:hover{background:rgba(255,255,255,.95);color:var(--accent)}
+#np .tools button.on{color:#fff;border-color:transparent;background:linear-gradient(135deg,#16b3a6,#2d8fe0)}
+#np .tools #tm{font-variant-numeric:tabular-nums;min-width:92px}
+#np .tools #tm.run{color:#fff;border-color:transparent;background:linear-gradient(135deg,#16b3a6,#2d8fe0)}
+#np .tools #tm.warn{background:#ff9f43;color:#fff}
+#np .tools #tm.over{background:#e5484d;color:#fff}
+#np .tools .kbd{margin-left:auto;font-size:.75rem;color:var(--ink-soft);line-height:1.5}
+
+#np .section-title{font-size:1.2em;line-height:1.5;margin:30px 8px 14px;letter-spacing:.08em}
+#np .card{padding:26px 30px;margin-bottom:20px}
+#np .card h3{font-size:1.15em;line-height:1.5;margin:0 0 14px;padding-bottom:10px;border-bottom:1px solid rgba(120,150,190,.28)}
+#np .card p{margin:0 0 14px}
+#np .card p:last-child{margin-bottom:0}
+
+/* 只顯示目前這一頁的講稿 */
+#np .speech{display:none}
+#np .speech.cur{display:block}
+
+#np .speech strong{background:linear-gradient(transparent 58%,rgba(255,200,90,.55) 58%);padding:0 2px}
+#np .cue{color:#64788f;font-size:.86em;background:rgba(255,255,255,.65);border:1px solid var(--stroke);border-radius:999px;padding:.08em .45em;margin-right:.3em;white-space:nowrap}
+
+#np .sum{display:none}
+#np[data-mode="summary"] .sum{display:block}
+#np .sum-legend{padding:12px 22px;margin-bottom:20px;border-radius:20px;font-size:.85em;color:var(--sum)}
+#np .sum-page{margin:0 0 18px;padding:12px 16px;border-radius:18px;background:linear-gradient(135deg,rgba(20,180,170,.16),rgba(90,160,255,.14));border:1px solid rgba(255,255,255,.9);color:var(--sum);font-weight:700;line-height:1.7}
+#np .sum-title{color:var(--sum);font-weight:700;font-size:.95em;line-height:1.6;margin:0 0 4px}
+#np .sum-page::before,#np .sum-title::before{content:"摘要";display:inline-block;font-size:.72em;font-weight:700;letter-spacing:.1em;color:#fff;background:linear-gradient(135deg,#16b3a6,#2d8fe0);border-radius:999px;padding:1px 9px;margin-right:8px;vertical-align:.12em}
+#np .blk{margin:0 0 14px}
+#np .blk:last-child{margin-bottom:0}
+#np[data-mode="summary"] .blk{padding:12px 16px;margin:0 0 14px;border-radius:18px;background:rgba(255,255,255,.42);border:1px solid rgba(255,255,255,.8)}
+#np[data-mode="summary"] .blk>:last-child{margin-bottom:0}
+
+/* 背誦模式：講稿正文先模糊，點一下才顯示 */
+#np.recite .speech .blk{cursor:pointer}
+#np.recite .speech .blk>p{filter:blur(7px);opacity:.5;user-select:none;transition:filter .25s,opacity .25s}
+#np.recite .speech .blk.open>p{filter:none;opacity:1;user-select:text}
+
+#np table{width:100%;border-collapse:separate;border-spacing:0;margin:0 0 14px;font-size:.92em;border:1px solid var(--stroke);border-radius:18px;overflow:hidden;background:rgba(255,255,255,.4)}
+#np th,#np td{padding:9px 14px;text-align:left;border-bottom:1px solid rgba(120,150,190,.2)}
+#np th{background:rgba(255,255,255,.65);font-size:.9em;color:var(--ink-soft)}
+#np tr:last-child td{border-bottom:0}
+#np ol,#np ul{margin:0 0 14px;padding-left:1.5em}
+#np li{margin-bottom:8px}
+#np blockquote{margin:0;padding:12px 18px;border-left:4px solid var(--accent);border-radius:0 16px 16px 0;background:rgba(255,255,255,.55)}
+
+/* 直式螢幕（手機）：簡報在上、講稿在下 */
+@media (max-aspect-ratio:1/1){
+  body.has-np #deck{right:0;bottom:auto;height:56.25vw}
+  body.has-np #np{left:0;width:auto;top:56.25vw}
+  #split{display:none!important}
+  #np .wrap{padding:14px 12px 60px}
+  #np .hero,#np .card{padding:20px 18px;border-radius:24px}
+  #np .tools .kbd{display:none}
+  #np .npbar{position:relative;top:auto;margin-bottom:16px}
+  #np .seg button{font-size:.85rem;padding:6px 8px}
+  #np .jump a,#np .tools button{font-size:.78rem;padding:3px 10px}
+}
+@media (prefers-reduced-motion:reduce){#np .thumb{transition:none}#np .np-scroll{scroll-behavior:auto}}
+@media print{#deck{position:static!important}#np,#split,#npShow{display:none!important}}
+</style>
+</head>
+<body>
+<div id="deck">
+<div id="stage">
+
+<!-- P1 封面 -->
+<section class="s dark">
+<div class="glow"></div>
+<div class="c cv">
+<p class="cs">南臺科技大學　企業管理系｜實務專題競賽報告書</p>
+<i class="ob"></i>
+<p class="n en">LEAN MANAGEMENT × ALUMINUM EXTRUSION</p>
+<h1>應用<em>精實管理</em></h1>
+<p class="c2">優化鋁擠型廠之生產績效</p>
+<p class="c3">— 以 B 個案公司為例</p>
+<div class="who">指導教授｜丁志宏 博士<div><span>學　　生｜</span><span>蘇郁翔　<b class="n">4B270081</b></span><span>李意新　<b class="n">4B270067</b></span><span></span><span>陳柏攸　<b class="n">4B270908</b></span><span>陳煜凱　<b class="n">4B270910</b></span></div></div>
+<p class="dt">115 年 11 月 16 日</p>
+</div></section>
+
+<!-- P2 -->
+<section class="s" data-g="01｜BACKGROUND" data-t="研究背景與動機">
+<div class="c p2">
+<div class="r3">
+<div class="k st"><p><b class="n big">9</b> <b class="u">成以上</b></p><p class="sm gr">廠商為中小企業，屬分散型產業</p></div>
+<div class="k st"><p class="n big" style="font-size:88px">946 <span class="tl">→</span> 1,149</p><p class="sm gr">臺灣鋁金屬產值（億元）</p></div>
+<div class="k st"><p class="u or" style="font-size:60px">關稅衝擊</p><p class="sm gr">美國加徵關稅，已影響鋁製品對美出口</p></div>
+</div>
+<div class="r2">
+<div class="k"><p class="h3">課題｜既有資源下提升生產效率</p><ul class="ul"><li>產業年鑑建議推動智慧製造與數位轉型，提升生產效率與供應鏈彈性</li><li>精實生產源自豐田生產方式（TPS），以徹底消除浪費為核心</li><li>可作為製造業檢視流程、改善績效的參考架構</li></ul></div>
+<div class="k"><p class="h3">B 公司現場觀察到的三個現象</p>
+<div class="it"><b class="num o">1</b><p>時效製程後的多餘半成品，無法於 ERP 正常入庫</p></div>
+<div class="it"><b class="num o">2</b><p>半成品須經多次吊運與跨廠區運送，才能進入包裝站</p></div>
+<div class="it"><b class="num o">3</b><p>瓶頸的擠型製程，因人員不足停線及交班降溫、升溫而損失生產時間</p></div></div>
+</div>
+<div class="band"><b>研究動機｜以精實管理系統性整理浪費與成因，提出低成本、易執行的改善方案</b><span>可先從調整作業方式與資訊管理著手，未必需要大幅變更廠區配置</span></div>
+</div></section>
+
+<!-- P3 -->
+<section class="s" data-g="02｜PURPOSE &amp; METHOD" data-t="研究目的、範圍與方法">
+<div class="c">
+<div class="g2">
+<div class="col"><p class="h">研究目的</p>
+<div class="k pr"><b class="n">01</b>整理 TPS、精實生產與 5S 管理法等文獻，作為分析個案問題的理論基礎</div>
+<div class="k pr"><b class="n">02</b>了解 B 公司之生產流程與廠區作業現況，辨識其主要浪費</div>
+<div class="k pr"><b class="n">03</b>依浪費類型分析問題成因，以成本較低、易於執行為原則提出改善方案</div>
+<div class="k pr"><b class="n">04</b>提出改善方案之導入建議與成效評估指標，供 B 公司參考</div></div>
+<div class="col"><p class="h">研究方法與架構</p>
+<div class="chips"><span>個案研究法</span><span>文獻分析</span><span>實地訪查與製程觀察</span></div>
+<div class="steps sg">
+<div class="k"><b>STEP 1</b>理論整理<p class="xs gr">文獻建立依據</p></div>
+<div class="k"><b>STEP 2</b>現況了解<p class="xs gr">實地訪查製程</p></div>
+<div class="k"><b>STEP 3</b>浪費歸類<p class="xs gr">對應八大浪費</p></div>
+<div class="k"><b>STEP 4</b>改善研擬<p class="xs gr">方案與指標</p></div>
+</div>
+<p class="h4">資料蒐集三階段</p>
+<div class="g3">
+<div class="k"><p class="b">① 準備階段</p><p class="xs">整理八大浪費與精實概念作為觀察重點，確立觀察範圍</p></div>
+<div class="k"><p class="b">② 現場訪查階段</p><p class="xs">依製程順序觀察作業銜接、站點位置與天車、運補車搬運；蒐集停線頻率、交班方式、料號與入庫情形</p></div>
+<div class="k"><p class="b">③ 資料整理與分析</p><p class="xs">彙整訪查資訊描述現況，以八大浪費歸類問題、分析成因，研擬方案與評估指標</p></div>
+</div></div>
+</div>
+<div class="k scope"><b>研究範圍</b><p>聚焦「擠型 → 時效處理 → 包裝」之間的物料流動、庫存管理與產能運用<span class="xs gr" style="display:block">不含銷售、採購、財務與環保工安｜改善方案屬建議性質，研究期間尚未實際導入</span></p></div>
+</div></section>
+
+<!-- P4 -->
+<section class="s" data-g="03｜THEORY" data-t="理論基礎：TPS、八大浪費與五大原則">
+<div class="c" style="gap:16px">
+<div class="p4">
+<div class="house">
+<div class="roof">豐田生產方式 TPS｜徹底排除浪費</div>
+<div class="pil">
+<div class="k"><p class="b tt">即時生產</p><p class="n td">JUST-IN-TIME</p>只在需要的時候，生產需要數量的必要品<p class="tg">看板・拉式生產・小批量・連續流動</p></div>
+<div class="k"><p class="b tt">自働化</p><p class="n td">JIDOKA</p>異常或缺陷發生時立即停止，不良品不流入後續製程<p class="tg">呼叫燈 Andon・防呆 Poka-Yoke</p></div>
+</div>
+<div class="base"><b>基礎</b>5S・品管圈・教育訓練等小團體改善活動</div>
+</div>
+<div class="col"><p class="h">八大浪費<small>不增加產品價值的活動</small></p>
+<div class="w8 sg"><b>過度生產</b><b>庫存</b><b>搬運</b><b>等待</b><span>過度加工</span><span>動作</span><span>缺陷</span><span>人才未充分利用</span></div>
+<p class="xs gr">橘色＝與本研究個案相關｜過度生產最為根本，會引發庫存與搬運等連鎖浪費</p></div>
+<div class="col" style="gap:24px">
+<div class="k" style="flex:1"><p class="h3">限制理論 TOC</p><p class="xs">整體產出取決於瓶頸資源；瓶頸損失的時間，就是整個系統損失的時間。</p><p class="sm b td">→ 改善應優先聚焦於瓶頸</p></div>
+<div class="k" style="flex:1"><p class="h3">物料需求計畫 MRP</p><p class="fx">毛需求－現有庫存－預計入庫量＝淨需求</p><p class="xs">計算有賴正確的 BOM 與庫存紀錄</p></div>
+</div>
+</div>
+<p class="h4">精實思維五大原則<small>Womack &amp; Jones</small></p>
+<div class="chev sg">
+<div><b class="n">1</b><p><b>定義價值</b>從顧客角度出發</p></div>
+<div><b class="n">2</b><p><b>辨識價值流程</b>找出流程中的浪費</p></div>
+<div><b class="n">3</b><p><b>建立流動</b>避免等待與停滯</p></div>
+<div><b class="n">4</b><p><b>建立拉式生產</b>依顧客需求生產</p></div>
+<div><b class="n">5</b><p><b>持續改善</b>朝零浪費邁進</p></div>
+</div>
+<div class="use"><b>本研究的用法｜</b>以八大浪費辨識問題 → 以限制理論確認優先改善對象 → 參照五大原則與 TPS 作法研擬改善方案</div>
+</div></section>
+
+<!-- P5 -->
+<section class="s" data-g="04｜CASE COMPANY" data-t="個案公司與生產流程">
+<div class="c" style="gap:20px">
+<div class="p5">
+<div class="st4">
+<div class="k st"><b class="n big">1974</b><p class="xs gr">創立年份</p></div>
+<div class="k st"><b class="u">臺南鹽水</b><p class="xs gr">公司所在地</p></div>
+<div class="k st"><p><b class="n big">2</b> <b class="u">億元</b></p><p class="xs gr">資本額</p></div>
+<div class="k st"><b class="u">逾百人</b><p class="xs gr">員工人數</p></div>
+</div>
+<div class="k info">
+<p><b>轉型</b>早期以門窗用鋁擠型為主 → 2000 年後投入工業用鋁材</p>
+<p><b>產品</b>上百種規格，3000 至 7000 系列鋁合金（如 6061、6063）</p>
+<p><b>應用</b>車輛零組件、電子散熱模組、消防設備</p>
+<p><b>認證</b>IATF 16949（車用）、AS9100（航太）</p>
+</div>
+</div>
+<p class="h">生產流程<small>8 道工序｜青色為本研究聚焦的製程</small></p>
+<div class="flow sg">
+<div class="k"><b class="num">1</b><p class="b">來料檢測</p>分析鋁棒成分</div>
+<div class="k f"><b class="num">2</b><em>瓶頸</em><p class="b">擠出成型</p>鋁棒加熱後擠壓通過模具成形</div>
+<div class="k"><b class="num">3</b><p class="b">線上品檢</p>抽測平整度、真直度與尺寸公差</div>
+<div class="k"><b class="num">4</b><p class="b">尺寸裁切</p>截斷為後續加工長度</div>
+<div class="k f"><b class="num">5</b><p class="b">時效處理</p>控制溫度與持溫時間，提高強度</div>
+<div class="k"><b class="num">6</b><p class="b">成品檢測</p>硬度與抗拉等試驗</div>
+<div class="k"><b class="num">7</b><p class="b">尺寸精修</p>二次裁切、去毛邊、沖孔或攻牙</div>
+<div class="k f"><b class="num">8</b><p class="b">包裝</p>以防撞包材完成包裝</div>
+</div>
+<div class="use"><b>本研究聚焦｜</b>擠型、時效處理至包裝之間的物料流動、庫存管理與產能運用</div>
+</div></section>
+
+<!-- P6 -->
+<section class="s dark m6" data-g="05｜CURRENT STATE" data-t="廠區配置與四大問題地圖">
+<div class="c" style="gap:16px">
+<div class="p6">
+<div class="l4">
+<div class="k"><b class="n">7</b><p><b>個廠區</b><span>如 C 廠、F 廠</span></p></div>
+<div class="k"><b class="n">4</b><p><b>座時效生產站</b><span>採批量生產</span></p></div>
+<div class="k"><i></i><p><b>天車</b><span>廠內吊掛與裝卸</span></p></div>
+<div class="k"><i></i><p><b>運補車</b><span>跨廠區運送</span></p></div>
+</div>
+<div class="k map">
+<svg viewBox="0 0 1344 528"><defs><marker id="ah" viewBox="0 0 10 10" markerWidth="18" markerHeight="18" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10z" fill="#12B5A6"/></marker></defs><path class="fw" d="M316 250H556" marker-end="url(#ah)"/><path class="fw" d="M793 250H1033" marker-end="url(#ah)"/><path class="cn" d="M200 148V180M677 148V180M438 408V258M915 408V258"/></svg>
+<span class="cap">半成品流動示意｜省略品檢、裁切與精修等工序</span>
+<div class="stn bn" style="left:90px">擠型<small>全廠產能瓶頸</small></div>
+<div class="stn" style="left:567px">時效處理<small>批量生產，時效條件因產品而異</small></div>
+<div class="stn" style="left:1044px">包裝站<small>集中於 F 廠，離線作業</small></div>
+<span class="al" style="left:310px">累積批量 → 運補車</span>
+<span class="al" style="left:787px">天車 → 運補車 → 天車</span>
+<div class="pb" style="left:16px;bottom:378px"><b class="num o">3</b><p><b>擠型製程產能利用率過低</b><span>等待</span></p></div>
+<div class="pb" style="left:472px;bottom:378px"><b class="num o">1</b><p><b>時效製程後庫存過高</b><span>過度生產・庫存・搬運</span></p></div>
+<div class="pb" style="left:233px;top:408px"><b class="num o">4</b><p><b>擠型製程的搬運</b><span>搬運</span></p></div>
+<div class="pb" style="left:710px;top:408px"><b class="num o">2</b><p><b>搬運至包裝站與包裝站等待</b><span>搬運・等待</span></p></div>
+</div>
+</div>
+<p class="eg"><b class="or">以 C 廠為例｜</b>與 F 廠僅相隔一條小馬路，完成時效的半成品仍須經「天車 → 運補車 → 天車」多次吊運與搬移，才能進入包裝。</p>
+<div class="rel"><p>過度生產衍生庫存堆積與往返搬運</p><p>瓶頸的時間損失直接影響全廠產出與交期</p><p>搬運浪費橫跨多個製程</p></div>
+</div></section>
+
+<!-- P7 -->
+<section class="s" data-g="06｜PROBLEM 1" data-t="問題一　時效製程後庫存過高">
+<div class="c">
+<div class="qm sg">
+<div class="k ql"><div class="qh"><p class="h">現況與成因</p><span class="wt">過度生產</span><span class="wt">庫存</span><span class="wt">搬運</span></div>
+<div class="qi">
+<div class="it"><b class="num o">1</b><p><b>預防性超額生產</b>不良率資料不足，物料需求計畫主要以毛需求計算</p></div>
+<div class="it"><b class="num o">2</b><p><b>往返搬運</b>多餘半成品被下一製程退回時效製程暫存</p></div>
+<div class="it"><b class="num o">3</b><p><b>帳實不一致</b>BOM 未斷階、無獨立料號，半成品無法於 ERP 入庫</p></div>
+<div class="it"><b class="num o">4</b><p><b>呆滯與報廢</b>暫存品缺乏標示，長期堆放後報廢並送外包廠商重新熔化</p></div>
+</div>
+<p class="hl">「現場有庫存、ERP 卻查不到」→「只進新料、不耗舊存」，積壓營運資金與倉儲空間</p></div>
+<div class="qa">改善<b>→</b></div>
+<div class="k qr"><div class="qh"><p class="h">改善方案</p></div>
+<div class="qi">
+<div class="it"><b class="num">1</b><p><b>建立不良率統計，修正物料需求計畫</b>依產品與製程記錄投入數量、良品數量與不良品數量，將實際不良率納入物料需求計畫，使生產數量更接近實際需求</p></div>
+<div class="it"><b class="num">2</b><p><b>BOM 斷階並建立半成品料號</b>時效完成之半成品建立獨立料號，多餘半成品可正常入庫、供後續訂單使用</p></div>
+<p class="eq">生產<b class="n">120</b>支 － 需求<b class="n">100</b>支 ＝ 剩餘<b class="n td">20</b>支 → ERP 入庫</p>
+</div></div>
+</div>
+<div class="kpi"><div>評估指標<span class="n">KPI</span></div><p><b class="n">01</b>多餘半成品數量</p><p><b class="n">02</b>實體庫存與 ERP 帳面之差異筆數</p><p><b class="n">03</b>報廢回熔數量</p></div>
+</div></section>
+
+<!-- P8 -->
+<section class="s z" data-g="07｜PROBLEM 2" data-t="問題二　搬運至包裝站與包裝站等待浪費">
+<div class="c">
+<div class="qm sg">
+<div class="k ql"><div class="qh"><p class="h">現況與成因</p><span class="wt">搬運</span><span class="wt">等待</span></div>
+<div class="qi">
+<p class="fs"><span>時效完成</span>→<span class="o">天車</span>→<span class="o">運補車</span>→<span class="o">天車</span>→<span>F 廠包裝</span></p>
+<div class="it"><b class="num o">1</b><p><b>包裝站集中於 F 廠、採離線作業</b>各廠區半成品須多次轉運才能進入包裝</p></div>
+<div class="it"><b class="num o">2</b><p><b>缺乏完善的調度機制</b>天車或運補車正在作業時，半成品就需要等待</p></div>
+<div class="it"><b class="num o">3</b><p><b>包裝站無法穩定取得物料</b>F 廠包裝人員可能因物料未到而無法作業</p></div>
+</div>
+<p class="hl">重複吊運增加人力負擔、設備使用頻率與營運成本</p></div>
+<div class="qa">改善<b>→</b></div>
+<div class="k qr"><div class="qh"><p class="h">改善方案</p></div>
+<div class="qi">
+<div class="it"><b class="num">1</b><p><b>於 C 廠設置包裝站</b>時效後即可包裝，減少天車與運補車的使用；需增加設備、人員與場地</p></div>
+<div class="it"><b class="num">2</b><p><b>簡化 C 廠至 F 廠的搬運方式</b>改以叉車、電動搬運車直接運送，減少天車吊運次數，不需大幅變更廠區配置</p></div>
+<div class="it"><b class="num">3</b><p><b>建立叫料與固定搬運安排</b>F 廠依包裝需求提前通知 C 廠再安排運補車，或設定固定搬運時段</p></div>
+</div></div>
+</div>
+<div class="kpi"><div>評估指標<span class="n">KPI</span></div><p><b class="n">01</b>每日搬運趟次與吊運次數</p><p><b class="n">02</b>半成品等待時間</p><p><b class="n">03</b>包裝站待料時間</p></div>
+</div></section>
+
+<!-- P9 -->
+<section class="s z" data-g="08｜PROBLEM 3" data-t="問題三　擠型製程產能利用率過低">
+<b class="bdg">瓶頸｜優先改善</b>
+<div class="c">
+<div class="qm sg">
+<div class="k ql"><div class="qh"><p class="h">現況與成因</p><span class="wt">等待</span><span class="wt">人員閒置</span><span class="wt">設備閒置</span></div>
+<div class="qi">
+<div class="bigs"><div><b class="n">1.2</b> <b class="u">次／週</b><br>全廠平均停線次數</div><div><b class="u">約</b> <b class="n">2</b> <b class="u">小時</b><br>每次交班前後無法正常生產</div></div>
+<div class="it"><b class="num o">1</b><p>擠型為全廠產能瓶頸，且訂單量超過整體產能</p></div>
+<div class="it"><b class="num o">2</b><p>人員不足或調度缺乏彈性而停線，造成人員等待與設備閒置</p></div>
+<div class="it"><b class="num o">3</b><p>為區分前後班責任：下班前約 1 小時先降溫，接班再花約 1 小時升溫</p></div>
+</div>
+<p class="hl">瓶頸損失的時間＝整個系統損失的時間｜墊高單位製造成本、削弱訂單滿載時的交付能力</p></div>
+<div class="qa">改善<b>→</b></div>
+<div class="k qr"><div class="qh"><p class="h">改善方案</p></div>
+<div class="qi">
+<div class="it"><b class="num">1</b><p><b>建立交班紀錄制度</b>記錄設備狀況、生產數量、產品規格及異常情形，下一班確認後接班，責任可透過紀錄確認</p></div>
+<div class="it"><b class="num">2</b><p><b>縮短降溫與升溫時間</b>記錄各機台實際所需時間，確認不影響設備與產品品質下能否縮短，先由部分機台試行</p></div>
+<div class="it"><b class="num">3</b><p><b>建立多能工與人員支援制度</b>特定設備缺人時互相支援，降低停線、提高設備稼動率</p></div>
+</div></div>
+</div>
+<div class="kpi"><div>評估指標<span class="n">KPI</span></div><p><b class="n">01</b>每週停線次數</p><p><b class="n">02</b>每次交班之停機時間</p><p><b class="n">03</b>擠型設備稼動率或 OEE</p></div>
+</div></section>
+
+<!-- P10 -->
+<section class="s" data-g="09｜PROBLEM 4" data-t="問題四　擠型製程的搬運">
+<div class="c">
+<div class="qm sg">
+<div class="k ql"><div class="qh"><p class="h">現況與成因</p><span class="wt">搬運</span></div>
+<div class="qi">
+<div class="it"><b class="num o">1</b><p><b>批量累積後才搬運</b>半成品須累積一定數量，再調度運補車跨廠區運至時效爐</p></div>
+<div class="it"><b class="num o">2</b><p><b>搬運動線規劃較不完善</b>部分半成品須經較長路線才能到達適合的時效爐</p></div>
+<div class="it"><b class="num o">3</b><p><b>未必能用最近的時效爐</b>不同產品的時效條件不同，未必能選擇最近的設備</p></div>
+</div>
+<p class="hl">搬運屬非增值作業：增加搬運時間與人力、機具消耗，形成隱藏的營運成本</p></div>
+<div class="qa">改善<b>→</b></div>
+<div class="k qr"><div class="qh"><p class="h">改善方案</p></div>
+<div class="qi">
+<div class="it"><b class="num">1</b><p><b>重新規劃運補車路線</b>記錄現有路線與距離，找出較長或繞行的路線，規劃較直接的固定動線</p></div>
+<div class="it"><b class="num">2</b><p><b>依產品安排適合的時效爐</b>整理產品、擠型設備與適用時效爐的對應關係，符合生產條件下優先安排較近的時效爐</p></div>
+<div class="it"><b class="num">3</b><p><b>改善運補車搬運安排</b>提前安排搬運順序，集中搬運相近區域的半成品，減少來回移動及臨時等待</p></div>
+</div></div>
+</div>
+<div class="kpi"><div>評估指標<span class="n">KPI</span></div><p><b class="n">01</b>搬運路線距離</p><p><b class="n">02</b>單趟搬運時間</p><p><b class="n">03</b>半成品送達時效爐前之等待時間</p></div>
+</div></section>
+
+<!-- P11 -->
+<section class="s" data-g="10｜CONCLUSION" data-t="研究結論與管理建議">
+<div class="c" style="gap:14px">
+<div class="p11">
+<div class="col"><p class="h">研究結論</p><p class="sm">問題多集中於<b>「製程之間的銜接」</b>，並同時涉及兩個層面：</p>
+<div class="ly"><b>資訊層｜料號與帳務</b><b>實體物料層｜搬運與等待</b></div>
+<div class="cr"><span class="wt">過度生產・庫存</span>時效製程後之多餘半成品，並伴隨往返搬運</div>
+<div class="cr"><span class="wt">搬運・等待</span>包裝站集中衍生的多次轉運、擠型至時效處理的較長動線</div>
+<div class="cr"><span class="wt">人員與設備閒置</span>擠型製程的停線與交班降溫、升溫</div>
+<p class="pri">瓶頸製程的時間損失直接影響全廠產出 → 宜優先改善</p></div>
+<div class="col"><p class="h">五項管理建議</p>
+<div class="k it"><b class="num">1</b><p><b>優先處理瓶頸製程</b>導入交班紀錄與多能工培育，量測降溫、升溫時間，於部分機台試行縮短</p></div>
+<div class="k it"><b class="num">2</b><p><b>建立基礎資料</b>記錄不良率、停線次數、交班停機時間、搬運次數與距離</p></div>
+<div class="k it"><b class="num">3</b><p><b>推動跨部門協作</b>BOM 斷階與料號建立需生管、倉管與資訊單位分工，同步調整入庫流程</p></div>
+<div class="k it"><b class="num">4</b><p><b>結合 5S 與可視化管理</b>以定位與標示標明暫存半成品之規格、生產批號與時效狀態</p></div>
+<div class="k it"><b class="num">5</b><p><b>持續改善</b>導入後定期檢討執行情形與指標變化，依結果調整作法</p></div>
+</div>
+</div>
+<div class="br"><b>預期效益（待試行驗證）</b><span>↓ 過量生產與庫存</span><span>↓ 搬運與等待時間</span><span>↑ 擠型製程實際生產時間</span></div>
+<div class="br w"><b>改善方案四原則</b><span>低成本且易於執行</span><span>以紀錄與數據為基礎</span><span>兼顧既有管理需求</span><span>先試行再推廣</span></div>
+</div></section>
+
+<!-- P12 -->
+<section class="s dark m12" data-g="11｜LIMITATIONS &amp; NEXT STEPS" data-t="研究限制與後續研究">
+<div class="c p12">
+<div class="k lm"><p class="h or">研究限制</p>
+<div class="it"><b>1</b><p>僅以單一鋁擠型廠為個案，結果不宜直接推論至其他業者</p></div>
+<div class="it"><b>2</b><p>資料主要來自實地訪查與製程觀察</p></div>
+<div class="it"><b>3</b><p>改善方案尚未導入，無法呈現導入前後的成效比較</p></div>
+<div class="it"><b>4</b><p>未進行完整的成本效益分析（如於 C 廠設置包裝站所需之設備、人員與場地投資）</p></div></div>
+<div class="k lm"><p class="h tl">後續研究建議</p>
+<div class="it"><b>1</b><p>於 B 公司試行本研究方案，並以評估指標驗證成效</p></div>
+<div class="it"><b>2</b><p>運用價值溪流圖（VSM）描繪物料流與資訊流，量化各環節的等待與搬運時間</p></div>
+<div class="it"><b>3</b><p>蒐集搬運距離與頻率等資料，比較不同廠區配置方案的成本效益</p></div>
+<div class="it"><b>4</b><p>擴大至其他鋁擠型業者，比較不同企業導入精實管理的差異</p></div></div>
+<div class="ty"><p class="n tl">THANK YOU</p><p class="t1">感謝聆聽</p><p class="t2">敬請指教</p><i></i><p>指導教授｜丁志宏 博士</p><p>蘇郁翔・李意新・陳柏攸・陳煜凱</p></div>
+<p class="fin">先試行、以數據驗證、持續改善</p>
+</div></section>
+
+</div>
+</div>
+<div id="split" title="拖曳調整寬度，雙擊還原"></div>
+<aside id="np" data-mode="original" aria-label="講稿">
+<div class="np-scroll"><div class="wrap">
+<header class="glass hero">
+    <h1>應用精實管理優化鋁擠型廠之生產績效－以 B 個案公司為例</h1>
+    <h2>第 04 至 06 頁　三分鐘講稿</h2>
+    <p>全長約 685 字，照稿唸大約 2 分 50 秒，留 10 秒左右的緩衝。（ ）內是動作提示，不用唸；粗體是要加重、放慢的地方。</p>
+  </header>
+<nav class="glass npbar" aria-label="版本切換">
+    <div class="seg">
+      <span class="thumb" aria-hidden="true"></span>
+      <button type="button" data-mode="original" aria-pressed="true">完全原文</button>
+      <button type="button" data-mode="summary" aria-pressed="false">摘要標題＋原文</button>
+    </div>
+    <div class="jump">
+      <a href="#p04">04</a>
+      <a href="#p05">05</a>
+      <a href="#p06">06</a>
+      <a href="#timing">時間</a>
+      <a href="#writing">寫法</a>
+      <a href="#notes">註</a>
+    </div>
+  
+    <div class="tools">
+      <button type="button" id="bRecite" aria-pressed="false" title="快捷鍵 H">背誦模式</button>
+      <button type="button" id="tm" title="開始／暫停計時（快捷鍵 T）"></button>
+      <button type="button" id="tmR" title="計時歸零（快捷鍵 R）">↺</button>
+      <button type="button" id="bSmall" title="縮小字級">A−</button>
+      <button type="button" id="bBig" title="放大字級">A＋</button>
+      <button type="button" id="bHide" title="收起講稿（快捷鍵 N）">收起講稿</button>
+      <span class="kbd">S 摘要｜H 背誦｜T 計時｜R 歸零｜N 收起</span>
+    </div>
+  </nav>
+<div class="glass sum sum-legend">
+    有「摘要」標籤的青綠色標題是另外整理的；其餘文字都是原文，沒有更動。
+  </div>
+<main>
+
+    <h2 class="section-title">講稿</h2>
+
+    <!-- 第 04 頁 -->
+    <section class="glass card speech" id="p04">
+      <h3>第 04 頁　理論基礎（約 60 秒）</h3>
+      <div class="sum sum-page">TPS、八大浪費、限制理論各講一句重點，最後收在本研究的三步用法。</div>
+
+      <div class="blk">
+        <div class="sum sum-title">開場：接手說明理論基礎</div>
+        <p>接下來由我說明理論基礎。</p>
+      </div>
+
+      <div class="blk">
+        <div class="sum sum-title">TPS：核心是徹底排除浪費，兩大支柱是即時生產與自働化</div>
+        <p><span class="cue">（指左側）</span>豐田生產方式 TPS 的核心是<strong>徹底排除浪費</strong>，有兩大支柱：即時生產，只在需要的時候，生產需要的數量；自働化，一有異常就立即停止。</p>
+      </div>
+
+      <div class="blk">
+        <div class="sum sum-title">八大浪費：四項與本個案最相關，過度生產最根本</div>
+        <p><span class="cue">（指中間）</span>什麼是浪費？就是不增加產品價值的活動，共有八種。橘色這四項——過度生產、庫存、搬運、等待——與本個案最相關；其中<strong>過度生產最為根本</strong>，因為它會衍生庫存與搬運。</p>
+      </div>
+
+      <div class="blk">
+        <div class="sum sum-title">限制理論與 MRP：瓶頸的損失就是整個系統的損失</div>
+        <p><span class="cue">（指右側）</span>右邊的限制理論指出，<strong>瓶頸損失的時間，就是整個系統損失的時間</strong>；而物料需求計畫 MRP 要算得準，有賴 BOM 與庫存紀錄的正確。</p>
+      </div>
+
+      <div class="blk">
+        <div class="sum sum-title">本研究的三步用法：辨識問題、確認優先對象、研擬改善方案</div>
+        <p><span class="cue">（指底部）</span>所以本研究分三步：用八大浪費辨識問題，用限制理論確認優先改善的對象，再參照下方精實思維的五大原則，搭配 TPS 的作法，研擬改善方案。</p>
+      </div>
+    </section>
+
+    <!-- 第 05 頁 -->
+    <section class="glass card speech" id="p05">
+      <h3>第 05 頁　個案公司與生產流程（約 45 秒）</h3>
+      <div class="sum sum-page">介紹 B 公司的背景，以及八道工序中本專題聚焦的三站。</div>
+
+      <div class="blk">
+        <div class="sum sum-title">個案公司：1974 年創立，由門窗用鋁擠型轉型工業用鋁材</div>
+        <p><span class="cue">（換頁）</span>接著介紹個案公司。B 公司 1974 年創立於臺南鹽水，資本額 2 億元、員工逾百人。早期以門窗用鋁擠型為主，2000 年後轉型投入工業用鋁材，應用於車輛零組件、電子散熱與消防設備，並取得車用 IATF 16949 與航太 AS9100 品質認證。</p>
+      </div>
+
+      <div class="blk">
+        <div class="sum sum-title">生產流程：八道工序，聚焦擠出成型、時效處理、包裝三站</div>
+        <p><span class="cue">（指下方流程）</span>生產流程共八道工序，請看青色的三站：第二站擠出成型，是<strong>全廠的產能瓶頸</strong>；第五站時效處理，靠溫度與持溫時間提高強度；最後是包裝。本專題聚焦的，就是這三站之間的物料流動、庫存管理與產能運用。</p>
+      </div>
+    </section>
+
+    <!-- 第 06 頁 -->
+    <section class="glass card speech" id="p06">
+      <h3>第 06 頁　廠區配置與四大問題地圖（約 65 秒）</h3>
+      <div class="sum sum-page">把流程放回廠區，依 ① 到 ④ 的編號說明四個問題，最後交接給下一位組員。</div>
+
+      <div class="blk">
+        <div class="sum sum-title">廠區概況：7 個廠區、4 座時效生產站，靠天車與運補車</div>
+        <p><span class="cue">（換頁）</span>最後，把流程放回廠區，來看四個問題。B 公司有 7 個廠區、4 座時效生產站，廠內吊掛靠天車，跨廠運送靠運補車。</p>
+      </div>
+
+      <div class="blk">
+        <div class="sum sum-title">問題一：時效製程後庫存過高</div>
+        <p><span class="cue">（指 ①）</span>問題一，時效製程後庫存過高：過度生產讓多餘的半成品堆在這裡，還衍生往返搬運。</p>
+      </div>
+
+      <div class="blk">
+        <div class="sum sum-title">問題二：搬運到包裝站的轉運，以及包裝站的等待</div>
+        <p><span class="cue">（指 ②）</span>問題二，搬運到包裝站、以及包裝站的等待：包裝站集中在 F 廠，半成品得經過天車、運補車、再天車。像 C 廠和 F 廠<strong>只隔一條小馬路</strong>，照樣要這樣轉運；設備一忙，半成品要等，包裝人員也可能待料。</p>
+      </div>
+
+      <div class="blk">
+        <div class="sum sum-title">問題三：擠型製程是瓶頸，產能利用率卻過低</div>
+        <p><span class="cue">（指 ③）</span>問題三，擠型製程是全廠瓶頸，產能利用率卻過低，損失的時間直接影響全廠產出與交期。</p>
+      </div>
+
+      <div class="blk">
+        <div class="sum sum-title">問題四：擠型製程的搬運，搬運浪費橫跨多個製程</div>
+        <p><span class="cue">（指 ④）</span>問題四，擠型製程的搬運：半成品要累積成批再跨廠運送，而且要按產品選爐，未必能就近。加上問題二，可見<strong>搬運浪費橫跨多個製程</strong>。</p>
+      </div>
+
+      <div class="blk">
+        <div class="sum sum-title">交接：交給下一位組員說明成因與改善方案</div>
+        <p>接下來交給○○，說明成因與改善方案。</p>
+      </div>
+    </section>
+
+    <!-- 時間配置 -->
+    <h2 class="section-title">時間配置</h2>
+    <section class="glass card" id="timing">
+      <div class="sum sum-page">三頁合計 685 字，以每分鐘 240 字估算，講完約 2 分 51 秒。</div>
+
+      <div class="blk">
+        <div class="sum sum-title">各頁的字數、秒數與累計時間</div>
+        <table>
+          <thead>
+            <tr><th>頁次</th><th>字數</th><th>本頁秒數</th><th>講完時的累計時間</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>04 理論基礎</td><td>240</td><td>60</td><td>1:00</td></tr>
+            <tr><td>05 個案公司與生產流程</td><td>184</td><td>46</td><td>1:46</td></tr>
+            <tr><td>06 廠區配置與四大問題地圖</td><td>261</td><td>65</td><td>2:51</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="blk">
+        <div class="sum sum-title">估算基準：每分鐘 240 字，屬於偏保守的估法</div>
+        <p>估算基準是每分鐘 240 字，這是手上有稿、照稿唸的常見速度，也貼著一般演示語速區間的下緣，所以是偏保守的估法。英文縮寫每個字母算一字，數字照實際唸法算（16949 算五字）。</p>
+      </div>
+
+      <div class="blk">
+        <div class="sum sum-title">語速每分鐘 230 到 260 字時，全稿需要的時間</div>
+        <p>不同語速下的總時間：</p>
+        <table>
+          <thead>
+            <tr><th>語速（每分鐘字數）</th><th>全稿所需時間</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>230</td><td>2 分 59 秒</td></tr>
+            <tr><td>240</td><td>2 分 51 秒</td></tr>
+            <tr><td>250</td><td>2 分 44 秒</td></tr>
+            <tr><td>260</td><td>2 分 38 秒</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="blk">
+        <div class="sum sum-title">練習時的兩個檢查點：約 1 分鐘與約 1 分 45 秒</div>
+        <p>練習時只要盯兩個檢查點：第 04 頁講完約 1 分鐘，第 05 頁講完約 1 分 45 秒。</p>
+      </div>
+    </section>
+
+    <!-- 寫法說明 -->
+    <h2 class="section-title">寫法說明</h2>
+    <section class="glass card" id="writing">
+      <div class="sum sum-page">三頁各自的取捨：第 04 頁每塊只講一句、第 05 頁聚焦青色三站、第 06 頁照編號順序講。</div>
+      <ol>
+        <li><strong>第 04 頁不逐格唸。</strong> 五個區塊在 60 秒內無法全部展開，所以每塊只講一句重點，最後用底部「本研究的用法」收尾。評審聽到的會是「理論怎麼用」，而不是名詞解釋。</li>
+        <li><strong>第 05 頁把時間留給青色三站。</strong> 公司基本資料在畫面上字很大，快速帶過即可。第 06 頁的四個問題都發生在這三站之間，先把「瓶頸」和「時效」講清楚，下一頁才接得上。</li>
+        <li><strong>第 06 頁照 ① 到 ④ 的編號講。</strong> 這和報告書表 1 的順序一致，下一位組員接手時不必重新對號。編號在圖上是跳著排的（① 中上、② 右下、③ 左上、④ 中下），指的順序要先練熟。</li>
+      </ol>
+    </section>
+
+    <!-- 註 -->
+    <h2 class="section-title">註</h2>
+    <section class="glass card" id="notes">
+
+      <div class="blk">
+        <div class="sum sum-title">交接句要換上組員名字，並對上第 07 頁的內容</div>
+        <p><strong>註 1　交接句。</strong> ○○ 換成下一位組員的名字。「說明成因與改善方案」要對上第 07 頁實際的內容，不符就改這幾個字。</p>
+      </div>
+
+      <div class="blk">
+        <div class="sum sum-title">容易唸錯的字、縮寫與數字的讀法</div>
+        <p><strong>註 2　讀音。</strong></p>
+        <ul>
+          <li>自働化：「働」讀「動」，聽起來和「自動化」相同。評審若問差別，可答：有人字旁的「働」，指機器遇到異常會自己停下來。</li>
+          <li>TPS、MRP 逐字母唸。BOM（物料清單）業界習慣唸成一個音，像英文 bomb（炸彈）；逐字母唸也可以。</li>
+          <li>IATF 16949 唸「I-A-T-F 一六九四九」，AS9100 唸「A-S 九一零零」。</li>
+          <li>「逾百人」的「逾」讀ㄩˊ，同「魚」。</li>
+        </ul>
+      </div>
+
+      <div class="blk">
+        <div class="sum sum-title">超過 2 分 55 秒時依序刪三句，全刪約省 13 秒</div>
+        <p><strong>註 3　超時的刪減順序。</strong> 先用手機計時唸一遍，超過 2 分 55 秒就依序刪：</p>
+        <ol>
+          <li>第 04 頁「；而物料需求計畫 MRP 要算得準，有賴 BOM 與庫存紀錄的正確」（25 字，省約 6 秒）</li>
+          <li>第 05 頁「應用於車輛零組件、電子散熱與消防設備，」（17 字，省約 4 秒）</li>
+          <li>第 05 頁「，靠溫度與持溫時間提高強度」（12 字，省約 3 秒）</li>
+        </ol>
+        <p>三項全刪共省 54 字、約 13 秒。低於 2 分 40 秒不用加字，把粗體處放慢、換頁時停一拍即可。</p>
+      </div>
+
+      <div class="blk">
+        <div class="sum sum-title">問題三的兩個數據沒寫進講稿，以及需要時的補法</div>
+        <p><strong>註 4　沒放進去的數據。</strong> 問題三的兩個數字（平均每週停線約 1.2 次、交班前後約 2 小時無法生產）不在這三頁的畫面上。講稿是依第 04 到 06 頁寫的，判斷這兩個數字屬於後面講成因的頁次，所以沒寫進來。如果後面沒有人講，把下面這句接在問題三之後，並同時刪掉註 3 的第 1 項，兩者都是 25 字，時間剛好抵銷：</p>
+        <blockquote>平均每週停線約 1.2 次，交班前後還有約 2 小時無法生產。</blockquote>
+      </div>
+
+    </section>
+  </main>
+</div></div>
+</aside>
+<button type="button" id="npShow" title="打開講稿（快捷鍵 N）">講稿</button>
+<div id="hint">← → 換頁｜F 全螢幕｜G 總覽</div>
+<script>
+(function(){
+  var np=document.getElementById('np'),sc=np.querySelector('.np-scroll'),bar=np.querySelector('.npbar'),
+      cl=document.body.classList,root=document.documentElement,split=document.getElementById('split');
+  var has=false,off=false,lastId='';
+  var ls={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},
+          set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+  function refit(){if(typeof fit==='function')fit()}
+  function layout(){cl.toggle('has-np',has&&!off);cl.toggle('np-off',has&&off);refit()}
+  function scrollToEl(el){
+    if(!el)return;
+    var top=sc.scrollTop+el.getBoundingClientRect().top-sc.getBoundingClientRect().top-(getComputedStyle(bar).position==='sticky'?bar.offsetHeight+22:12);
+    sc.scrollTo({top:Math.max(0,top),behavior:'instant'});
+  }
+  var speechTitle=np.querySelector('.section-title');
+
+  /* 由簡報換頁時呼叫 */
+  window.syncNotes=function(i){
+    var id='p'+String(i+1).padStart(2,'0');
+    has=false;
+    np.querySelectorAll('.speech').forEach(function(c){var on=c.id===id;c.classList.toggle('cur',on);if(on)has=true});
+    np.querySelectorAll('.jump a').forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+id)});
+    layout();
+    if(has&&id!==lastId){
+      np.querySelectorAll('.speech .blk.open').forEach(function(b){b.classList.remove('open')});
+      scrollToEl(speechTitle);
+    }
+    lastId=has?id:'';
+  };
+
+  /* 完全原文／摘要標題＋原文 */
+  var segBtns=np.querySelectorAll('.seg button');
+  function setMode(m){
+    np.dataset.mode=m;
+    segBtns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.mode===m?'true':'false')});
+    ls.set('np-mode',m);
+  }
+  segBtns.forEach(function(b){b.addEventListener('click',function(){setMode(b.dataset.mode);b.blur()})});
+  function toggleMode(){setMode(np.dataset.mode==='summary'?'original':'summary')}
+
+  /* 跳頁連結 */
+  np.querySelectorAll('.jump a').forEach(function(a){
+    a.addEventListener('click',function(e){
+      e.preventDefault();a.blur();
+      var h=a.getAttribute('href').slice(1);
+      if(/^p\d\d$/.test(h)){go(parseInt(h.slice(1),10)-1)}
+      else{var el=document.getElementById(h);scrollToEl(el&&el.previousElementSibling||el)}
+    });
+  });
+
+  /* 背誦模式 */
+  var bR=document.getElementById('bRecite');
+  function setRecite(v){
+    np.classList.toggle('recite',v);bR.classList.toggle('on',v);bR.setAttribute('aria-pressed',v?'true':'false');
+    np.querySelectorAll('.speech .blk.open').forEach(function(b){b.classList.remove('open')});
+  }
+  function toggleRecite(){setRecite(!np.classList.contains('recite'))}
+  bR.addEventListener('click',function(){toggleRecite();bR.blur()});
+  np.addEventListener('click',function(e){
+    if(!np.classList.contains('recite'))return;
+    var b=e.target.closest('.speech .blk');if(b)b.classList.toggle('open');
+  });
+
+  /* 字級 */
+  var fs=parseInt(ls.get('np-fs'),10)||18;
+  function setFs(v){fs=Math.max(14,Math.min(30,v));np.style.setProperty('--fs',fs+'px');ls.set('np-fs',fs)}
+  document.getElementById('bSmall').addEventListener('click',function(){setFs(fs-2);this.blur()});
+  document.getElementById('bBig').addEventListener('click',function(){setFs(fs+2);this.blur()});
+
+  /* 計時 */
+  var tm=document.getElementById('tm'),t0=0,acc=0,run=false,iv=null;
+  function pad(n){return String(n).padStart(2,'0')}
+  function showT(){
+    var s=Math.floor((acc+(run?Date.now()-t0:0))/1000);
+    tm.textContent=(run?'❚❚ ':'▶ ')+pad(Math.floor(s/60))+':'+pad(s%60);
+    tm.classList.toggle('warn',s>=175&&s<180);tm.classList.toggle('over',s>=180);
+  }
+  function toggleT(){
+    if(run){acc+=Date.now()-t0;run=false;clearInterval(iv)}else{t0=Date.now();run=true;iv=setInterval(showT,250)}
+    tm.classList.toggle('run',run);showT();
+  }
+  function resetT(){run=false;clearInterval(iv);acc=0;tm.classList.remove('run');showT()}
+  tm.addEventListener('click',function(){toggleT();tm.blur()});
+  document.getElementById('tmR').addEventListener('click',function(){resetT();this.blur()});
+
+  /* 收起／打開講稿 */
+  function toggleNp(){off=!off;ls.set('np-off',off?'1':'');layout()}
+  document.getElementById('bHide').addEventListener('click',function(){toggleNp();this.blur()});
+  document.getElementById('npShow').addEventListener('click',function(e){e.stopPropagation();toggleNp()});
+
+  /* 拖曳分隔線調整寬度；雙擊還原 */
+  var curW=0;
+  split.addEventListener('pointerdown',function(e){e.preventDefault();split.setPointerCapture(e.pointerId);split.classList.add('drag');cl.add('dragging')});
+  split.addEventListener('pointermove',function(e){
+    if(!split.classList.contains('drag'))return;
+    curW=Math.round(Math.max(320,Math.min(innerWidth-360,innerWidth-e.clientX)));
+    root.style.setProperty('--npw',curW+'px');refit();
+  });
+  function endDrag(){if(!split.classList.contains('drag'))return;split.classList.remove('drag');cl.remove('dragging');if(curW)ls.set('np-w',curW)}
+  split.addEventListener('pointerup',endDrag);split.addEventListener('pointercancel',endDrag);
+  split.addEventListener('dblclick',function(){root.style.removeProperty('--npw');curW=0;ls.set('np-w','');refit()});
+
+  /* 鍵盤：S 摘要｜H 背誦｜T 計時｜R 歸零｜N 收起講稿 */
+  window.npKey=function(e){
+    if(e.ctrlKey||e.metaKey||e.altKey)return false;
+    var k=(e.key||'').toLowerCase();
+    if(k==='s'){toggleMode();return true}
+    if(k==='h'){toggleRecite();return true}
+    if(k==='t'){toggleT();return true}
+    if(k==='r'){resetT();return true}
+    if(k==='n'){if(has)toggleNp();return true}
+    return false;
+  };
+
+  /* 還原上次的設定 */
+  var w=parseInt(ls.get('np-w'),10);if(w)root.style.setProperty('--npw',w+'px');
+  setMode(ls.get('np-mode')==='summary'?'summary':'original');
+  setFs(fs);
+  off=ls.get('np-off')==='1';
+  showT();
+})();
+</script>
+<script>
+const DK=document.getElementById('deck');
+const S=[...document.querySelectorAll('.s')],N=S.length,st=document.getElementById('stage'),B=document.body.classList,p2=n=>String(n).padStart(2,'0');
+const FT='應用精實管理優化鋁擠型廠之生產績效－以B個案公司為例';
+let cur=0;
+S.forEach((s,i)=>{
+  const n=p2(i+1),d=s.dataset;
+  s.style.setProperty('--n',i+1);
+  s.insertAdjacentHTML('beforeend','<i class="pg"></i>'+(d.t?`<i class="sq"></i><div class="tag">${d.g}</div><h2>${d.t}</h2><i class="bar"></i><div class="ft"><span>${FT}</span><b>${n} / ${p2(N)}</b></div>`:''));
+  s.querySelectorAll('.c>*').forEach((e,k)=>e.style.setProperty('--i',k));
+  s.querySelectorAll('.sg').forEach(g=>[...g.children].forEach((e,k)=>e.style.setProperty('--j',k)));
+  const ex=['png','jpg','jpeg','webp'];
+  (function t(k){if(k<ex.length){const u='bg_'+n+'.'+ex[k],im=new Image();im.onload=()=>{s.style.backgroundImage='url('+u+')'};im.onerror=()=>t(k+1);im.src=u}})(0);
+});
+function go(i){cur=Math.max(0,Math.min(N-1,i));S.forEach((s,k)=>s.classList.toggle('on',k===cur));try{history.replaceState(null,'','#'+(cur+1))}catch(e){}syncNotes(cur)}
+function fit(){const o=B.contains('ov'),k=Math.min(DK.clientWidth/(o?7860:1920),DK.clientHeight/(o?3360:1080))*(o?.96:1);st.style.transform='translate(-50%,-50%) scale('+k+')'}
+function ov(v){B.toggle('ov',v);fit()}
+addEventListener('resize',fit);
+addEventListener('keydown',e=>{if(npKey(e)){e.preventDefault();return}const k=e.key;
+  if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(k)){e.preventDefault();go(cur+1)}
+  else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(k)){e.preventDefault();go(cur-1)}
+  else if(k==='Home')go(0);else if(k==='End')go(N-1);
+  else if(k==='g'||k==='G')ov();
+  else if(k==='f'||k==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}});
+addEventListener('click',e=>{if(e.target.closest('#np,#split,#npShow'))return;const s=e.target.closest('.s');
+  if(B.contains('ov')){if(s){go(S.indexOf(s));ov(false)}return}
+  go(cur+(e.clientX<DK.getBoundingClientRect().left+DK.clientWidth*.3?-1:1))});
+let tx=0;addEventListener('touchstart',e=>{tx=e.target.closest('#np,#split')?null:e.touches[0].clientX},{passive:true});
+addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>60)go(cur+(d<0?1:-1))});
+go((parseInt(location.hash.slice(1))||1)-1);fit();
+</script>
+</body>
+</html>
