@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 04 至 06 頁　三分鐘講稿</title>
+<style>
+  :root{
+    --ink:#1b2a3a;
+    --ink-soft:#52657a;
+    --accent:#0a7fc2;
+    --sum:#0b7a80;
+    --stroke:rgba(255,255,255,.85);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    color:var(--ink);
+    font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;
+    font-size:18px;
+    line-height:1.95;
+    background:linear-gradient(135deg,#e8f3ff 0%,#f5efff 45%,#e7fbf5 100%) fixed;
+    min-height:100vh;
+  }
+  /* 背景的彩色光暈，讓玻璃有東西可以折射 */
+  body::before{
+    content:"";
+    position:fixed; inset:0; z-index:-1;
+    background:
+      radial-gradient(38vmax 38vmax at 12% 10%,rgba(120,190,255,.55),transparent 62%),
+      radial-gradient(34vmax 34vmax at 88% 18%,rgba(255,170,220,.42),transparent 62%),
+      radial-gradient(40vmax 40vmax at 78% 88%,rgba(120,235,210,.48),transparent 62%),
+      radial-gradient(30vmax 30vmax at 15% 85%,rgba(255,215,150,.40),transparent 62%);
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:28px 18px 80px}
+
+  /* 液態玻璃卡片 */
+  .glass{
+    position:relative;
+    overflow:hidden;
+    background:linear-gradient(135deg,rgba(255,255,255,.74),rgba(255,255,255,.40));
+    -webkit-backdrop-filter:blur(24px) saturate(175%);
+    backdrop-filter:blur(24px) saturate(175%);
+    border:1px solid var(--stroke);
+    border-radius:30px;
+    box-shadow:
+      0 14px 44px rgba(60,95,150,.15),
+      inset 0 1px 0 rgba(255,255,255,.98),
+      inset 0 -1px 0 rgba(255,255,255,.35);
+  }
+  .glass::before{
+    content:"";
+    position:absolute; left:0; right:0; top:0; height:46%;
+    background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0));
+    pointer-events:none;
+  }
+  .glass > *{position:relative}
+  @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+    .glass{background:rgba(255,255,255,.9)}
+  }
+
+  .hero{padding:34px 34px 26px;margin-bottom:18px}
+  .hero h1{font-size:1.55rem;line-height:1.5;margin:0 0 6px;letter-spacing:.02em}
+  .hero h2{font-size:1.1rem;margin:0 0 14px;color:var(--accent);font-weight:700}
+  .hero p{margin:0;color:var(--ink-soft);font-size:.95rem}
+
+  /* 浮動的版本切換列 */
+  .bar{
+    position:sticky; top:12px; z-index:10;
+    display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between;
+    padding:8px; margin-bottom:22px; border-radius:999px;
+  }
+  .bar::before{border-radius:999px}
+  .seg{
+    position:relative;
+    display:grid; grid-template-columns:1fr 1fr;
+    padding:5px; border-radius:999px;
+    background:rgba(120,150,190,.16);
+    box-shadow:inset 0 1px 3px rgba(40,70,110,.14);
+    min-width:300px; flex:1 1 300px;
+  }
+  .thumb{
+    position:absolute; top:5px; bottom:5px; left:5px;
+    width:calc(50% - 5px);
+    border-radius:999px;
+    background:linear-gradient(180deg,rgba(255,255,255,.98),rgba(255,255,255,.72));
+    box-shadow:0 4px 14px rgba(50,90,140,.22),inset 0 1px 0 #fff;
+    transition:transform .38s cubic-bezier(.3,1.35,.5,1);
+  }
+  body[data-mode="summary"] .thumb{transform:translateX(100%)}
+  .seg button{
+    position:relative;
+    border:0; background:none; cursor:pointer;
+    font:inherit; font-size:.95rem; font-weight:700;
+    color:var(--ink-soft);
+    padding:8px 14px; border-radius:999px;
+  }
+  .seg button[aria-pressed="true"]{color:var(--accent)}
+  .seg button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .jump{display:flex;gap:6px;padding-right:6px;flex-wrap:wrap}
+  .jump a{
+    text-decoration:none; color:var(--ink-soft);
+    font-size:.85rem; font-weight:700;
+    padding:4px 12px; border-radius:999px;
+    background:rgba(255,255,255,.55);
+    border:1px solid var(--stroke);
+  }
+  .jump a:hover{color:var(--accent);background:rgba(255,255,255,.9)}
+
+  .section-title{
+    font-size:1.25rem; margin:34px 8px 14px; letter-spacing:.08em;
+  }
+  .card{padding:28px 32px;margin-bottom:20px;scroll-margin-top:90px}
+  .card h3{
+    font-size:1.2rem; margin:0 0 14px; padding-bottom:10px;
+    border-bottom:1px solid rgba(120,150,190,.28);
+  }
+  .card p{margin:0 0 14px}
+  .card p:last-child{margin-bottom:0}
+
+  /* 講稿：粗體用螢光筆效果，動作提示用小膠囊 */
+  .speech strong{
+    background:linear-gradient(transparent 58%,rgba(255,200,90,.55) 58%);
+    padding:0 2px;
+  }
+  .cue{
+    color:#64788f; font-size:.86em;
+    background:rgba(255,255,255,.65);
+    border:1px solid var(--stroke);
+    border-radius:999px;
+    padding:.08em .45em; margin-right:.3em;
+    white-space:nowrap;
+  }
+
+  /* 摘要版才出現的元素 */
+  .sum{display:none}
+  body[data-mode="summary"] .sum{display:block}
+  .sum-legend{
+    padding:12px 22px; margin-bottom:20px; border-radius:20px;
+    font-size:.9rem; color:var(--sum);
+  }
+  .sum-page{
+    margin:0 0 18px; padding:12px 16px;
+    border-radius:18px;
+    background:linear-gradient(135deg,rgba(20,180,170,.16),rgba(90,160,255,.14));
+    border:1px solid rgba(255,255,255,.9);
+    color:var(--sum); font-weight:700; line-height:1.7;
+  }
+  .sum-title{
+    color:var(--sum); font-weight:700; font-size:1rem; line-height:1.6;
+    margin:0 0 4px;
+  }
+  .sum-page::before,.sum-title::before{
+    content:"摘要";
+    display:inline-block;
+    font-size:.72rem; font-weight:700; letter-spacing:.1em;
+    color:#fff; background:linear-gradient(135deg,#16b3a6,#2d8fe0);
+    border-radius:999px; padding:1px 9px; margin-right:8px;
+    vertical-align:.12em;
+  }
+  body[data-mode="summary"] .blk{
+    padding:12px 16px; margin:0 0 14px;
+    border-radius:18px;
+    background:rgba(255,255,255,.42);
+    border:1px solid rgba(255,255,255,.8);
+  }
+  body[data-mode="summary"] .blk > :last-child{margin-bottom:0}
+  .blk{margin:0 0 14px}
+  .blk:last-child{margin-bottom:0}
+
+  table{
+    width:100%; border-collapse:separate; border-spacing:0;
+    margin:0 0 14px; font-size:.95rem;
+    border:1px solid var(--stroke); border-radius:18px; overflow:hidden;
+    background:rgba(255,255,255,.4);
+  }
+  th,td{padding:9px 14px;text-align:left;border-bottom:1px solid rgba(120,150,190,.2)}
+  th{background:rgba(255,255,255,.65);font-size:.88rem;color:var(--ink-soft)}
+  tr:last-child td{border-bottom:0}
+
+  ol,ul{margin:0 0 14px;padding-left:1.5em}
+  li{margin-bottom:8px}
+  blockquote{
+    margin:0; padding:12px 18px;
+    border-left:4px solid var(--accent);
+    border-radius:0 16px 16px 0;
+    background:rgba(255,255,255,.55);
+  }
+
+  @media (max-width:640px){
+    body{font-size:17px}
+    .hero,.card{padding:22px 20px;border-radius:24px}
+    .bar{border-radius:26px}
+    .bar::before{border-radius:26px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .thumb{transition:none}
+    html{scroll-behavior:auto}
+  }
+  @media print{
+    body{background:#fff}
+    body::before,.bar{display:none}
+    .glass{box-shadow:none;border-color:#ccc}
+  }
+</style>
+</head>
+<body data-mode="original">
+<div class="wrap">
+
+  <header class="glass hero">
+    <h1>應用精實管理優化鋁擠型廠之生產績效－以 B 個案公司為例</h1>
+    <h2>第 04 至 06 頁　三分鐘講稿</h2>
+    <p>全長約 685 字，照稿唸大約 2 分 50 秒，留 10 秒左右的緩衝。（ ）內是動作提示，不用唸；粗體是要加重、放慢的地方。</p>
+  </header>
+
+  <nav class="glass bar" aria-label="版本切換">
+    <div class="seg">
+      <span class="thumb" aria-hidden="true"></span>
+      <button type="button" data-mode="original" aria-pressed="true">完全原文</button>
+      <button type="button" data-mode="summary" aria-pressed="false">摘要標題＋原文</button>
+    </div>
+    <div class="jump">
+      <a href="#p04">04</a>
+      <a href="#p05">05</a>
+      <a href="#p06">06</a>
+      <a href="#timing">時間</a>
+      <a href="#writing">寫法</a>
+      <a href="#notes">註</a>
+    </div>
+  </nav>
+
+  <div class="glass sum sum-legend">
+    有「摘要」標籤的青綠色標題是另外整理的；其餘文字都是原文，沒有更動。
+  </div>
+
+  <main>
+
+    <h2 class="section-title">講稿</h2>
+
+    <!-- 第 04 頁 -->
+    <section class="glass card speech" id="p04">
+      <h3>第 04 頁　理論基礎（約 60 秒）</h3>
+      <div class="sum sum-page">TPS、八大浪費、限制理論各講一句重點，最後收在本研究的三步用法。</div>
+
+      <div class="blk">
+        <div class="sum sum-title">開場：接手說明理論基礎</div>
+        <p>接下來由我說明理論基礎。</p>
+      </div>
+
+      <div class="blk">
+        <div class="sum sum-title">TPS：核心是徹底排除浪費，兩大支柱是即時生產與自働化</div>
+        <p><span class="cue">（指左側）</span>豐田生產方式 TPS 的核心是<strong>徹底排除浪費</strong>，有兩大支柱：即時生產，只在需要的時候，生產需要的數量；自働化，一有異常就立即停止。</p>
+      </div>
+
+      <div class="blk">
+        <div class="sum sum-title">八大浪費：四項與本個案最相關，過度生產最根本</div>
+        <p><span class="cue">（指中間）</span>什麼是浪費？就是不增加產品價值的活動，共有八種。橘色這四項——過度生產、庫存、搬運、等待——與本個案最相關；其中<strong>過度生產最為根本</strong>，因為它會衍生庫存與搬運。</p>
+      </div>
+
+      <div class="blk">
+        <div class="sum sum-title">限制理論與 MRP：瓶頸的損失就是整個系統的損失</div>
+        <p><span class="cue">（指右側）</span>右邊的限制理論指出，<strong>瓶頸損失的時間，就是整個系統損失的時間</strong>；而物料需求計畫 MRP 要算得準，有賴 BOM 與庫存紀錄的正確。</p>
+      </div>
+
+      <div class="blk">
+        <div class="sum sum-title">本研究的三步用法：辨識問題、確認優先對象、研擬改善方案</div>
+        <p><span class="cue">（指底部）</span>所以本研究分三步：用八大浪費辨識問題，用限制理論確認優先改善的對象，再參照下方精實思維的五大原則，搭配 TPS 的作法，研擬改善方案。</p>
+      </div>
+    </section>
+
+    <!-- 第 05 頁 -->
+    <section class="glass card speech" id="p05">
+      <h3>第 05 頁　個案公司與生產流程（約 45 秒）</h3>
+      <div class="sum sum-page">介紹 B 公司的背景，以及八道工序中本專題聚焦的三站。</div>
+
+      <div class="blk">
+        <div class="sum sum-title">個案公司：1974 年創立，由門窗用鋁擠型轉型工業用鋁材</div>
+        <p><span class="cue">（換頁）</span>接著介紹個案公司。B 公司 1974 年創立於臺南鹽水，資本額 2 億元、員工逾百人。早期以門窗用鋁擠型為主，2000 年後轉型投入工業用鋁材，應用於車輛零組件、電子散熱與消防設備，並取得車用 IATF 16949 與航太 AS9100 品質認證。</p>
+      </div>
+
+      <div class="blk">
+        <div class="sum sum-title">生產流程：八道工序，聚焦擠出成型、時效處理、包裝三站</div>
+        <p><span class="cue">（指下方流程）</span>生產流程共八道工序，請看青色的三站：第二站擠出成型，是<strong>全廠的產能瓶頸</strong>；第五站時效處理，靠溫度與持溫時間提高強度；最後是包裝。本專題聚焦的，就是這三站之間的物料流動、庫存管理與產能運用。</p>
+      </div>
+    </section>
+
+    <!-- 第 06 頁 -->
+    <section class="glass card speech" id="p06">
+      <h3>第 06 頁　廠區配置與四大問題地圖（約 65 秒）</h3>
+      <div class="sum sum-page">把流程放回廠區，依 ① 到 ④ 的編號說明四個問題，最後交接給下一位組員。</div>
+
+      <div class="blk">
+        <div class="sum sum-title">廠區概況：7 個廠區、4 座時效生產站，靠天車與運補車</div>
+        <p><span class="cue">（換頁）</span>最後，把流程放回廠區，來看四個問題。B 公司有 7 個廠區、4 座時效生產站，廠內吊掛靠天車，跨廠運送靠運補車。</p>
+      </div>
+
+      <div class="blk">
+        <div class="sum sum-title">問題一：時效製程後庫存過高</div>
+        <p><span class="cue">（指 ①）</span>問題一，時效製程後庫存過高：過度生產讓多餘的半成品堆在這裡，還衍生往返搬運。</p>
+      </div>
+
+      <div class="blk">
+        <div class="sum sum-title">問題二：搬運到包裝站的轉運，以及包裝站的等待</div>
+        <p><span class="cue">（指 ②）</span>問題二，搬運到包裝站、以及包裝站的等待：包裝站集中在 F 廠，半成品得經過天車、運補車、再天車。像 C 廠和 F 廠<strong>只隔一條小馬路</strong>，照樣要這樣轉運；設備一忙，半成品要等，包裝人員也可能待料。</p>
+      </div>
+
+      <div class="blk">
+        <div class="sum sum-title">問題三：擠型製程是瓶頸，產能利用率卻過低</div>
+        <p><span class="cue">（指 ③）</span>問題三，擠型製程是全廠瓶頸，產能利用率卻過低，損失的時間直接影響全廠產出與交期。</p>
+      </div>
+
+      <div class="blk">
+        <div class="sum sum-title">問題四：擠型製程的搬運，搬運浪費橫跨多個製程</div>
+        <p><span class="cue">（指 ④）</span>問題四，擠型製程的搬運：半成品要累積成批再跨廠運送，而且要按產品選爐，未必能就近。加上問題二，可見<strong>搬運浪費橫跨多個製程</strong>。</p>
+      </div>
+
+      <div class="blk">
+        <div class="sum sum-title">交接：交給下一位組員說明成因與改善方案</div>
+        <p>接下來交給○○，說明成因與改善方案。</p>
+      </div>
+    </section>
+
+    <!-- 時間配置 -->
+    <h2 class="section-title">時間配置</h2>
+    <section class="glass card" id="timing">
+      <div class="sum sum-page">三頁合計 685 字，以每分鐘 240 字估算，講完約 2 分 51 秒。</div>
+
+      <div class="blk">
+        <div class="sum sum-title">各頁的字數、秒數與累計時間</div>
+        <table>
+          <thead>
+            <tr><th>頁次</th><th>字數</th><th>本頁秒數</th><th>講完時的累計時間</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>04 理論基礎</td><td>240</td><td>60</td><td>1:00</td></tr>
+            <tr><td>05 個案公司與生產流程</td><td>184</td><td>46</td><td>1:46</td></tr>
+            <tr><td>06 廠區配置與四大問題地圖</td><td>261</td><td>65</td><td>2:51</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="blk">
+        <div class="sum sum-title">估算基準：每分鐘 240 字，屬於偏保守的估法</div>
+        <p>估算基準是每分鐘 240 字，這是手上有稿、照稿唸的常見速度，也貼著一般演示語速區間的下緣，所以是偏保守的估法。英文縮寫每個字母算一字，數字照實際唸法算（16949 算五字）。</p>
+      </div>
+
+      <div class="blk">
+        <div class="sum sum-title">語速每分鐘 230 到 260 字時，全稿需要的時間</div>
+        <p>不同語速下的總時間：</p>
+        <table>
+          <thead>
+            <tr><th>語速（每分鐘字數）</th><th>全稿所需時間</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>230</td><td>2 分 59 秒</td></tr>
+            <tr><td>240</td><td>2 分 51 秒</td></tr>
+            <tr><td>250</td><td>2 分 44 秒</td></tr>
+            <tr><td>260</td><td>2 分 38 秒</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="blk">
+        <div class="sum sum-title">練習時的兩個檢查點：約 1 分鐘與約 1 分 45 秒</div>
+        <p>練習時只要盯兩個檢查點：第 04 頁講完約 1 分鐘，第 05 頁講完約 1 分 45 秒。</p>
+      </div>
+    </section>
+
+    <!-- 寫法說明 -->
+    <h2 class="section-title">寫法說明</h2>
+    <section class="glass card" id="writing">
+      <div class="sum sum-page">三頁各自的取捨：第 04 頁每塊只講一句、第 05 頁聚焦青色三站、第 06 頁照編號順序講。</div>
+      <ol>
+        <li><strong>第 04 頁不逐格唸。</strong> 五個區塊在 60 秒內無法全部展開，所以每塊只講一句重點，最後用底部「本研究的用法」收尾。評審聽到的會是「理論怎麼用」，而不是名詞解釋。</li>
+        <li><strong>第 05 頁把時間留給青色三站。</strong> 公司基本資料在畫面上字很大，快速帶過即可。第 06 頁的四個問題都發生在這三站之間，先把「瓶頸」和「時效」講清楚，下一頁才接得上。</li>
+        <li><strong>第 06 頁照 ① 到 ④ 的編號講。</strong> 這和報告書表 1 的順序一致，下一位組員接手時不必重新對號。編號在圖上是跳著排的（① 中上、② 右下、③ 左上、④ 中下），指的順序要先練熟。</li>
+      </ol>
+    </section>
+
+    <!-- 註 -->
+    <h2 class="section-title">註</h2>
+    <section class="glass card" id="notes">
+
+      <div class="blk">
+        <div class="sum sum-title">交接句要換上組員名字，並對上第 07 頁的內容</div>
+        <p><strong>註 1　交接句。</strong> ○○ 換成下一位組員的名字。「說明成因與改善方案」要對上第 07 頁實際的內容，不符就改這幾個字。</p>
+      </div>
+
+      <div class="blk">
+        <div class="sum sum-title">容易唸錯的字、縮寫與數字的讀法</div>
+        <p><strong>註 2　讀音。</strong></p>
+        <ul>
+          <li>自働化：「働」讀「動」，聽起來和「自動化」相同。評審若問差別，可答：有人字旁的「働」，指機器遇到異常會自己停下來。</li>
+          <li>TPS、MRP 逐字母唸。BOM（物料清單）業界習慣唸成一個音，像英文 bomb（炸彈）；逐字母唸也可以。</li>
+          <li>IATF 16949 唸「I-A-T-F 一六九四九」，AS9100 唸「A-S 九一零零」。</li>
+          <li>「逾百人」的「逾」讀ㄩˊ，同「魚」。</li>
+        </ul>
+      </div>
+
+      <div class="blk">
+        <div class="sum sum-title">超過 2 分 55 秒時依序刪三句，全刪約省 13 秒</div>
+        <p><strong>註 3　超時的刪減順序。</strong> 先用手機計時唸一遍，超過 2 分 55 秒就依序刪：</p>
+        <ol>
+          <li>第 04 頁「；而物料需求計畫 MRP 要算得準，有賴 BOM 與庫存紀錄的正確」（25 字，省約 6 秒）</li>
+          <li>第 05 頁「應用於車輛零組件、電子散熱與消防設備，」（17 字，省約 4 秒）</li>
+          <li>第 05 頁「，靠溫度與持溫時間提高強度」（12 字，省約 3 秒）</li>
+        </ol>
+        <p>三項全刪共省 54 字、約 13 秒。低於 2 分 40 秒不用加字，把粗體處放慢、換頁時停一拍即可。</p>
+      </div>
+
+      <div class="blk">
+        <div class="sum sum-title">問題三的兩個數據沒寫進講稿，以及需要時的補法</div>
+        <p><strong>註 4　沒放進去的數據。</strong> 問題三的兩個數字（平均每週停線約 1.2 次、交班前後約 2 小時無法生產）不在這三頁的畫面上。講稿是依第 04 到 06 頁寫的，判斷這兩個數字屬於後面講成因的頁次，所以沒寫進來。如果後面沒有人講，把下面這句接在問題三之後，並同時刪掉註 3 的第 1 項，兩者都是 25 字，時間剛好抵銷：</p>
+        <blockquote>平均每週停線約 1.2 次，交班前後還有約 2 小時無法生產。</blockquote>
+      </div>
+
+    </section>
+  </main>
+</div>
+
+<script>
+  (function () {
+    var buttons = document.querySelectorAll('.seg button');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        document.body.dataset.mode = btn.dataset.mode;
+        buttons.forEach(function (b) {
+          b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+        });
+      });
+    });
+  })();
+</script>
+</body>
+</html>
